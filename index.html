@@ -984,7 +984,7 @@ function ogreModel(team,name){
   bsph(g,0.11,0.1,0.1,sk2,0,1.73,-0.2);
   for(const s of[-1,1]){
     bsph(g,0.105,0.105,0.05,0xffffff,s*0.095,1.8,-0.17);bsph(g,0.05,0.055,0.03,0x111111,s*0.095,1.795,-0.2);
-    bpartR(g,0.15,0.04,0.07,sk2,s*0.09,1.865,-0.17,0,0,-s*0.28);
+    bpartR(g,0.15,0.04,0.07,sk2,s*0.09,1.865,-0.17,0,0,s*0.28);
     blimb(g,[s*0.19,1.78,0],[s*0.4,1.9,0],0.07,sk2);bsph(g,0.06,0.25,0.2,sk,s*0.44,1.94,0);bsph(g,0.03,0.17,0.13,sk2,s*0.455,1.94,0)}
   bpart(g,0.2,0.025,0.03,0x2a1010,0,1.645,-0.185);bpart(g,0.045,0.06,0.03,0xf4f0e0,-0.07,1.62,-0.19);bpart(g,0.045,0.06,0.03,0xf4f0e0,0.07,1.62,-0.19);
   const SR=[0.4,1.5,0],SL=[-0.4,1.5,0],TR=[0.1,1.2,-0.34],TL=[0.1,1.28,-0.62];
@@ -1528,7 +1528,7 @@ setTimeout(()=>{
   for(const b of bots){b.g.visible=false;b.alive=false;b.respawnT=1e9}
   window.__built=true;$('loading').style.display='none';$('playBtn').disabled=false;
   const tris=renderer.info.render.triangles;
-  if(DEBUG){window.__g={vm,setAim,throwNade,playerShoot,nades,zoomNow,hurt,NET,remotes,rebalance,netIngest,netState,update,G,P,bots,camera,scene,renderer,nav,solids,lots,newMatch,setPause,hud,agents,astar,respawn,endMatch,inp,keys,switchWeapon,startReload,drawMini};if(!/[?&]debugnet/.test(location.search)){document.body.classList.add('playing');$('start').classList.remove('show');newMatch()}}
+  if(DEBUG){window.__g={ogreModel,THREE,vm,setAim,throwNade,playerShoot,nades,zoomNow,hurt,NET,remotes,rebalance,netIngest,netState,update,G,P,bots,camera,scene,renderer,nav,solids,lots,newMatch,setPause,hud,agents,astar,respawn,endMatch,inp,keys,switchWeapon,startReload,drawMini};if(!/[?&]debugnet/.test(location.search)){document.body.classList.add('playing');$('start').classList.remove('show');newMatch()}}
 },50);
 requestAnimationFrame(frame);
 </script>

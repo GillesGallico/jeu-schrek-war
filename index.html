@@ -947,16 +947,16 @@ const rifleG=new THREE.Group(),pistolG=new THREE.Group(),onionG=new THREE.Group(
 (function(){
   const r=rifleG,dk=0x2b2e33,glove=SK,sleeve=SK;
   vb(r,0.07,0.09,0.34,dk,0,0,0);vb(r,0.04,0.025,0.3,0x1c1e22,0,0.058,-0.02);vb(r,0.075,0.075,0.26,0x3a3d42,0,-0.005,-0.3);
-  vb(r,0.026,0.026,0.28,0x17181a,0,0.015,-0.58);vb(r,0.04,0.04,0.06,0x111418,0,0.015,-0.73);vb(r,0.055,0.1,0.14,dk,0,-0.02,0.24);
+  vb(r,0.026,0.026,0.28,0x17181a,0,0.015,-0.58);vb(r,0.04,0.04,0.06,0x111418,0,0.015,-0.73);vb(r,0.045,0.08,0.12,dk,0,-0.02,0.22);
   vb(r,0.04,0.17,0.07,0x1c1e22,0,-0.13,-0.06,0.15);vb(r,0.045,0.1,0.05,0x1c1e22,0,-0.1,0.1,-0.3);
   vb(r,0.01,0.04,0.01,0x222831,0,0.075,-0.66);vb(r,0.03,0.03,0.01,0x222831,0,0.08,0.08);
   fa(r,0.085,0.27,0.05,-0.25,0.27,0.4);cf(r,0.1,0.04,0.06,-0.28,0.37,0.4);
   
-  gripR(r,0,-0.13,-0.06);wrapL(r,0,-0.005,-0.3,0.0375,0.0375,0.26);wrist(r,[0.012,-0.13,0.03],[0.05,-0.197,0.146]);wrist(r,[-0.045,-0.055,-0.26],[-0.2,-0.16,-0.1]);
+  gripR(r,0,-0.13,-0.06);wrist(r,[0.012,-0.13,0.03],[0.05,-0.197,0.146]);
   r.flash=mkFlash(r,0,0.015,-0.82);
   const p=pistolG,dk2=0x23262b;
   vb(p,0.06,0.085,0.42,dk2,0,0,-0.02);vb(p,0.03,0.03,0.78,0x17181a,0,0.012,-0.62);vb(p,0.05,0.05,0.08,0x0f1012,0,0.012,-1.0);
-  vb(p,0.05,0.12,0.34,0x4a3626,0,-0.035,0.3,-0.06);vb(p,0.045,0.05,0.2,0x2b2f35,0,-0.06,-0.28);
+  vb(p,0.04,0.08,0.2,0x4a3626,0,-0.03,0.3,-0.06);vb(p,0.045,0.05,0.2,0x2b2f35,0,-0.06,-0.28);
   const sc=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.34,14),vmat(0x1b1d21));sc.rotation.x=Math.PI/2;sc.position.set(0,0.1,-0.08);p.add(sc);
   const sc2=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.07,14),vmat(0x141518));sc2.rotation.x=Math.PI/2;sc2.position.set(0,0.1,-0.27);p.add(sc2);
   const sc3=new THREE.Mesh(new THREE.CylinderGeometry(0.036,0.036,0.05,14),vmat(0x141518));sc3.rotation.x=Math.PI/2;sc3.position.set(0,0.1,0.1);p.add(sc3);
@@ -964,7 +964,7 @@ const rifleG=new THREE.Group(),pistolG=new THREE.Group(),onionG=new THREE.Group(
   vb(p,0.014,0.014,0.07,0x9aa0a6,0.055,0.025,0.06);vb(p,0.03,0.03,0.03,0x9aa0a6,0.075,0.025,0.1);
   fa(p,0.085,0.27,0.05,-0.24,0.26,0.4);cf(p,0.1,0.04,0.06,-0.27,0.36,0.4);
   
-  vb(p,0.04,0.1,0.05,0x4a3626,0,-0.095,0.13,0.2);gripR(p,0,-0.095,0.13);wrapL(p,0,-0.06,-0.28,0.0225,0.025,0.2);wrist(p,[0.012,-0.09,0.19],[0.05,-0.19,0.26]);wrist(p,[-0.045,-0.075,-0.25],[-0.2,-0.17,-0.08]);
+  vb(p,0.04,0.1,0.05,0x4a3626,0,-0.095,0.13,0.2);gripR(p,0,-0.095,0.13);wrist(p,[0.012,-0.09,0.19],[0.05,-0.19,0.26]);
   p.flash=mkFlash(p,0,0.012,-1.06);
   const o=onionG;o.add(grenadeMesh(0.9,true));
   hand(o,0.01,-0.07,0.03,0.095,0.11);fa(o,0.09,0.27,0.04,-0.15,0.26,0.4);cf(o,0.105,0.04,0.045,-0.18,0.37,0.4);
@@ -1303,7 +1303,7 @@ function updateCamera(dt){
   $('bAim').classList.toggle('on',P.aimOn);document.body.classList.toggle('ads',P.ads>0.4);
   const g=wGroups[P.w];for(let i=0;i<3;i++)wGroups[i].visible=i===P.w;
   const sw=P.swT>0?P.swT/0.25:0,rl=P.reload>0?Math.sin(Math.min(1,(1-P.reload/WEAP[P.w].reload))*Math.PI):0;
-  const base=P.w===0?[0.13,-0.085,-0.48]:P.w===1?[0.13,-0.085,-0.5]:[0.11,-0.08,-0.4];
+  const base=P.w===0?[0.14,-0.02,-0.5]:P.w===1?[0.14,-0.02,-0.52]:[0.11,-0.08,-0.4];
   vm.position.set(Math.cos(P.bobT*0.5)*0.012*P.bobA,-Math.abs(Math.sin(P.bobT*0.5))*0.012*P.bobA-sw*0.25-rl*0.12,P.recoil*0.05+rl*0.03);
   vm.rotation.set(P.recoil*0.05+rl*0.5,0,rl*0.3+(inp.sprint&&P.bobA>0.5?0.25:0));vm.scale.setScalar(P.w===0?0.66:(P.w===1?0.55:0.7));
   g.position.set(base[0],base[1],base[2]);

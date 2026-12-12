@@ -117,8 +117,8 @@ body.ads #cross{display:none}
 #netStatus{min-height:20px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:10px 0;font-size:20px;text-align:left}
 .row input[type=range]{width:55%}
-.keys{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;text-align:left;font-size:16px;margin:10px auto;width:max-content;opacity:.9}
-.keys b{color:#b8f26b}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;text-align:left;font-size:16px;margin:10px auto;width:max-content;max-width:100%;opacity:.9}
+.keys b{color:#b8f26b}.keys span{min-width:0;overflow-wrap:anywhere}
 
 /* ====== V2 : menu principal ====== */
 #start{background:radial-gradient(ellipse at 50% 38%,rgba(40,74,34,.55),rgba(6,10,14,.9) 72%);align-items:stretch;justify-content:stretch;overflow:hidden}
@@ -333,7 +333,7 @@ body.ads #cross{display:none}
       <p class="sm">Gagne des pièces : +10 par élimination, +50 pour une victoire, +5 de participation. Dépense-les à la boutique !</p>
       <button class="pb" id="playBtn">JOUER EN SOLO</button>
       <div id="helpTouch"><p class="sm">Joystick à gauche pour bouger · glisse à droite pour viser · gros bouton = tirer · saute sur les champignons rouges pour grimper sur les toits · touche les armes en bas pour changer</p></div>
-      <div id="helpKeys" class="keys"><b>ZQSD / flèches</b><span>se déplacer</span><b>Souris / Clic</b><span>viser / tirer</span><b>Espace · Maj · C</b><span>sauter · courir · s'accroupir</span><b>R · 1 2 3 4 · molette</b><span>recharger · armes</span><b>1 · 2 · 3 · 4</b><span>fusil · pompe · sniper · grenade</span><b>Échap</b><span>pause</span></div>
+      <div id="helpKeys" class="keys"><b>ZQSD / flèches</b><span>se déplacer</span><b>Souris / Clic</b><span>viser / tirer</span><b>Espace · Maj · C</b><span>sauter · courir · s'accroupir</span><b>R · molette</b><span>recharger · changer d'arme</span><b>1 2 3 4</b><span>fusil · pompe · sniper · grenade</span><b>Échap</b><span>pause</span></div>
       <p class="sm" id="loadInfo"></p>
     </div>
     <div class="pane" id="pFriends" hidden><h2>JOUER AVEC DES AMIS</h2>
@@ -1143,6 +1143,16 @@ item('scarf','body','Écharpe rayée',90,'c',g=>{for(let i=0;i<4;i++)to(g,i%2?0x
 item('hawa','body','Chemise hawaïenne',200,'k',g=>{sp(g,0x2fb6c9,0.4,0.34,0.28,0,1.12,0);sp(g,0x2fb6c9,0.42,0.27,0.25,0,1.42,0);for(const [x,y,z,c] of[[0.12,1.45,-0.24,0xff4d8d],[-0.15,1.3,-0.26,0xffd447],[0.05,1.15,-0.27,0xff4d8d],[-0.2,1.5,-0.2,0xffffff],[0.2,1.25,-0.26,0xffd447]])sp(g,c,0.06,0.06,0.02,x,y,z);cy(g,0x6bd6e5,0.0,0.07,0.08,0.08,1.57,-0.2,0.3,0,0.3)});
 item('duckb','body','Bouée canard',250,'k',g=>{to(g,0xffd21f,0.38,0.12,0,0.95,0,Math.PI/2);sp(g,0xffd21f,0.1,0.1,0.1,0,1.06,-0.4);sp(g,0xff8c1a,0.05,0.025,0.06,0,1.06,-0.49);sp(g,0x111111,0.015,0.015,0.015,0.04,1.1,-0.46)});
 item('tutu','body','Tutu rose',350,'k',g=>{cy(g,0xff8fc7,0.25,0.5,0.1,0,0.97,0,0,0,0,false,24);cy(g,0xff6fb3,0.2,0.46,0.06,0,0.93,0,0,0,0,false,24);to(g,0xffffff,0.28,0.02,0,1.0,0,Math.PI/2)});
+item('gent','body','Costume de gentleman',650,'r',g=>{const D=0x1b2233,D2=0x262f45;
+  sp(g,D,0.46,0.37,0.36,0,1.12,-0.01);sp(g,D2,0.47,0.32,0.34,0,1.43,-0.01);sp(g,D,0.46,0.2,0.34,0,0.98,0);
+  for(const s of[-1,1]){sp(g,D2,0.19,0.14,0.19,s*0.43,1.6,0);cy(g,D,0.11,0.115,0.26,s*0.43,1.4,0.0,0,0,s*-0.08)}
+  bx(g,0xf4f1ea,0.15,0.46,0.02,0,1.36,-0.335);bx(g,0xf4f1ea,0.2,0.05,0.025,0,1.6,-0.26);
+  for(const s of[-1,1]){bx(g,D2,0.085,0.5,0.03,s*0.115,1.32,-0.335,0,0,s*0.2);bx(g,0x12192a,0.06,0.28,0.032,s*0.19,1.5,-0.32,0,0,s*-0.15)}
+  bx(g,0x8c1f2b,0.06,0.34,0.02,0,1.27,-0.35);bx(g,0x8c1f2b,0.05,0.1,0.025,0,1.52,-0.35,0.2);sp(g,0x8c1f2b,0.04,0.035,0.03,0,1.56,-0.35);
+  bx(g,0xffffff,0.07,0.04,0.02,-0.2,1.42,-0.35,0,0,0.2);for(let i=0;i<3;i++)sp(g,0xd4a72c,0.018,0.018,0.012,0.05,1.2-i*0.12,-0.355);
+  bx(g,0x12192a,0.2,0.012,0.03,0.2,1.28,-0.335,0,0,0);
+  const w=cy(g,0xd4a72c,0.006,0.006,0.3,0.12,1.12,-0.35,0,0,Math.PI/2);w.rotation.z=1.2;
+  bx(g,0x1b2233,0.52,0.42,0.03,0,0.95,0.29,-0.12,0,0);bx(g,0x1b2233,0.2,0.4,0.03,-0.17,0.93,0.29,-0.14,0,0);bx(g,0x1b2233,0.2,0.4,0.03,0.17,0.93,0.29,-0.14,0,0)});
 item('plas','body','Plastron de chevalier',700,'r',g=>{sp(g,0xaab2ba,0.43,0.37,0.3,0,1.15,-0.02);sp(g,0xb8c0c8,0.43,0.3,0.28,0,1.44,-0.02);for(const s of[-1,1])sp(g,0xc2cad2,0.18,0.14,0.2,s*0.42,1.56,0);bx(g,0xc9262e,0.04,0.5,0.02,0,1.3,-0.3);});
 item('gold','body','Armure d\'or',900,'r',g=>{sp(g,0xf4c430,0.43,0.37,0.3,0,1.15,-0.02);sp(g,0xffd44f,0.43,0.3,0.28,0,1.44,-0.02);for(const s of[-1,1]){sp(g,0xffd44f,0.2,0.15,0.22,s*0.43,1.57,0);cy(g,0xffd44f,0.07,0.07,0.1,s*0.43,1.7,0)}to(g,0x7a1a1a,0.3,0.03,0,0.97,0,Math.PI/2);sp(g,0xe23b3b,0.05,0.05,0.03,0,1.3,-0.31,true)});
 item('cyber','body','Ogre Cyber',1000,'r',g=>{sp(g,0x22262e,0.42,0.36,0.29,0,1.13,-0.01);sp(g,0x2a303a,0.42,0.29,0.27,0,1.43,-0.01);for(const [y,w] of[[1.2,0.5],[1.34,0.4],[1.48,0.3]])bx(g,0x19e6ff,w,0.025,0.02,0,y,-0.3,0,0,0,true);for(const s of[-1,1]){sp(g,0x2a303a,0.17,0.13,0.18,s*0.42,1.56,0);bx(g,0xff2adf,0.02,0.2,0.02,s*0.45,1.5,0,0,0,0,true)}});
@@ -1167,7 +1177,7 @@ V2.dress=function(m,eq){
   for(const id of list){const it=V2.byId[id];if(!it)continue;const g=new THREE.Group();it.build(g);g.userData.slot=it.slot;g.userData.fx=it.fx||'';grp.add(g);
     g.traverse(o=>{if(o.userData&&(o.userData.fl!==undefined||o.userData.bob||o.userData.pulse))m.anims.push(o)});
     if(it.fx==='wings')m.anims.push(g);if(it.fx==='gold')m.anims.push(g)}
-  (m.cosParent||m.g).add(grp);if(m.anims.length)live.add(m);m.cosKey=list.join(',');
+  (m.cosParent||m.g).add(grp);if(m.vest)m.vest.visible=!list.some(id=>V2.byId[id]&&V2.byId[id].slot==='body');if(m.anims.length)live.add(m);m.cosKey=list.join(',');
 };
 V2.eqString=function(eq){eq=eq||S.eq;return SLOTS.map(s=>eq[s]||'').join(',')};
 V2.tick=function(t){for(const m of live){for(const o of m.anims){
@@ -1199,7 +1209,7 @@ V2.thumb=function(id){
   try{const P=pvInit();if(P.model){P.sc.remove(P.model.g);P.model=null}
     const m=ogreModel(0,'');m.bar.visible=false;m.name3.visible=false;V2.dress(m,[id]);P.sc.add(m.g);P.model=m;
     const back=it.slot==='back';
-    const DEF={hat:[1.88,1.25],face:[1.74,0.8],body:[1.2,2.4],back:[1.25,2.6]},OV={bow:[1.52,1.25],scarf:[1.5,1.35],hawa:[1.3,2.0],duckb:[1.0,2.0],tutu:[1.0,1.9],wiz:[2.05,2.1],somb:[1.9,1.8],fire:[1.95,1.45],halo:[2.0,1.45],drag:[1.95,1.5],uni:[2.0,1.55],top:[1.97,1.45],cow:[1.9,1.55],vik:[1.95,1.4],kni:[1.95,1.4],noel:[1.98,1.45],crown:[1.95,1.3],ninja:[1.82,1.05],laser:[1.76,1.15],cape:[1.15,3.0],kcape:[1.15,3.0],dino:[1.1,3.7],wings:[1.35,2.9],jet:[1.2,2.6],bag:[1.25,2.3],plas:[1.3,2.2],gold:[1.3,2.2],cyber:[1.3,2.2],goldskin:[1.3,2.2]};
+    const DEF={hat:[1.88,1.25],face:[1.74,0.8],body:[1.2,2.4],back:[1.25,2.6]},OV={gent:[1.3,2.1],bow:[1.52,1.25],scarf:[1.5,1.35],hawa:[1.3,2.0],duckb:[1.0,2.0],tutu:[1.0,1.9],wiz:[2.05,2.1],somb:[1.9,1.8],fire:[1.95,1.45],halo:[2.0,1.45],drag:[1.95,1.5],uni:[2.0,1.55],top:[1.97,1.45],cow:[1.9,1.55],vik:[1.95,1.4],kni:[1.95,1.4],noel:[1.98,1.45],crown:[1.95,1.3],ninja:[1.82,1.05],laser:[1.76,1.15],cape:[1.15,3.0],kcape:[1.15,3.0],dino:[1.1,3.7],wings:[1.35,2.9],jet:[1.2,2.6],bag:[1.25,2.3],plas:[1.3,2.2],gold:[1.3,2.2],cyber:[1.3,2.2],goldskin:[1.3,2.2]};
     const T=OV[it.id]||DEF[it.slot],tw=T[1];T.y=T[0];
     m.g.rotation.y=back?0.5:0.4;
     P.cam.position.set(0,T[0]+(it.slot==='hat'?0.1:0.03),back?tw:-tw);
@@ -1443,10 +1453,12 @@ function ogreModel(team,name,earStyle){
   bpartR(tb,0.04,0.3,0.05,0x3a2514,-0.3,0.84,-0.14,0,0,0.12);bpart(tb,0.07,0.04,0.05,GOLD,-0.3,0.99,-0.14);bpart(tb,0.02,0.06,0.02,0x2a1a10,-0.3,1.04,-0.14);
   /* torse : tunique, gilet de cuir, baudrier de cartouches, pauldrons */
   bsph(tb,0.78,0.64,0.58,SHIRT,0,1.12,0);bsph(tb,0.84,0.54,0.52,SHIRT,0,1.43,0);bsph(tb,0.7,0.18,0.5,0xcbbe92,0,1.0,-0.02);
-  for(const s of[-1,1]){bpartR(tb,0.2,0.62,0.05,VEST,s*0.25,1.3,-0.255,0.04,s*-0.45,0);bpartR(tb,0.2,0.04,0.055,LEATH2,s*0.25,1.0,-0.27,0,s*-0.45,0)}
-  bsph(tb,0.22,0.16,0.1,sk3,0,1.55,-0.2);bpartR(tb,0.025,0.34,0.02,0x6a4a2a,0,1.3,-0.27);for(let i=0;i<4;i++)bpartR(tb,0.15,0.02,0.02,0x6a4a2a,0,1.14+i*0.09,-0.275,0,0,i%2?0.4:-0.4);
-  const BA=[-0.36,1.64,-0.1],BB=[0.3,0.98,-0.28];blimb(tb,BA,BB,0.075,LEATH2);
-  for(let i=1;i<7;i++){const p=lerp3(BA,BB,i/7.2);bcyl(tb,0.05,0.1,0.05,GOLD,p[0]+0.01,p[1],p[2]-0.055);bsph(tb,0.05,0.045,0.05,0xb86a3a,p[0]+0.01,p[1]+0.05,p[2]-0.055)}
+  bsph(tb,0.22,0.16,0.1,sk3,0,1.55,-0.2);
+  const vg=new THREE.Group();tb.add(vg);
+  for(const s of[-1,1]){bpartR(vg,0.2,0.62,0.05,VEST,s*0.25,1.3,-0.255,0.04,s*-0.45,0);bpartR(vg,0.2,0.04,0.055,LEATH2,s*0.25,1.0,-0.27,0,s*-0.45,0)}
+  bpartR(vg,0.025,0.34,0.02,0x6a4a2a,0,1.3,-0.27);for(let i=0;i<4;i++)bpartR(vg,0.15,0.02,0.02,0x6a4a2a,0,1.14+i*0.09,-0.275,0,0,i%2?0.4:-0.4);
+  const BA=[-0.36,1.64,-0.1],BB=[0.3,0.98,-0.28];blimb(vg,BA,BB,0.075,LEATH2);
+  for(let i=1;i<7;i++){const p=lerp3(BA,BB,i/7.2);bcyl(vg,0.05,0.1,0.05,GOLD,p[0]+0.01,p[1],p[2]-0.055);bsph(vg,0.05,0.045,0.05,0xb86a3a,p[0]+0.01,p[1]+0.05,p[2]-0.055)}
   for(const s of[-1,1]){bsph(tb,0.3,0.15,0.3,FUR,s*0.42,1.63,0);bsph(tb,0.27,0.1,0.27,LEATH,s*0.42,1.68,0);bsph(tb,0.04,0.04,0.04,acc,s*0.42,1.74,0)}
   bcyl(tb,0.22,0.16,0.22,sk,0,1.64,0);bcyl(tb,0.3,0.07,0.26,LEATH2,0,1.6,0);
   for(let i=0;i<9;i++){const a=-1.25+i*0.31;bsph(tb,0.035,0.07,0.035,0xf1ead2,Math.sin(a)*0.17,1.5+Math.abs(Math.sin(a))*0.05-Math.cos(a)*0.0,-Math.cos(a)*0.15-0.07)}
@@ -1485,12 +1497,12 @@ function ogreModel(team,name,earStyle){
   bpart(tb,0.06,0.12,0.26,0x2b2e33,0.1,1.27,-0.04);bpart(tb,0.062,0.025,0.2,acc,0.1,1.335,-0.5);bpart(tb,0.02,0.05,0.02,0x222831,0.1,1.4,-0.92);bpart(tb,0.03,0.04,0.03,0x222831,0.1,1.4,-0.28);
   for(let i=0;i<4;i++)bpart(tb,0.085,0.012,0.02,0x111418,0.1,1.278,-0.68-i*0.06);
   /* découpe en maillages fusionnés */
-  for(const l of legs)mergeBake(l);mergeBake(tb);
+  for(const l of legs)mergeBake(l);mergeBake(vg);mergeBake(tb);
   const bar=new THREE.Group();bar.position.y=2.25;g.add(bar);
   const bk=new THREE.Mesh(planeGeo,barBack);bk.scale.set(0.78,0.1,1);bar.add(bk);
   const fr=new THREE.Mesh(planeGeo,barA);fr.position.z=0.003;fr.scale.set(0.7,0.06,1);bar.add(fr);
   const nm=labelSprite(name);nm.position.y=2.5;g.add(nm);
-  return{g,legs,tor,tb,cosParent:tb,aR:null,aL:null,bar,barF:fr,name3:nm};
+  return{g,legs,tor,tb,vest:vg,cosParent:tb,aR:null,aL:null,bar,barF:fr,name3:nm};
 }
 function makeBot(team,name,skill){
   const m=ogreModel(team,name);scene.add(m.g);V2.dress(m,V2.randomLook());

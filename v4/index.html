@@ -1848,7 +1848,7 @@ const BLV=[
  {n:'Facile',d:'Éclaté',react:[0.9,1.5],acc:0.5,turn:3.5,spd:3.3,strafe:0.25,view:42,fov:1.4,hear:0,burst:[2,3],pause:[0.6,1.2]},
  {n:'Normal',d:'Ta mère peut le faire',react:[0.3,0.6],acc:1,turn:7,spd:3.9,strafe:0.85,view:58,fov:1.9,hear:18,burst:[3,6],pause:[0.25,0.7]},
  {n:'Difficile',d:'Niveau de chien',react:[0.2,0.4],acc:1.25,turn:9,spd:4.1,strafe:1,view:62,fov:1.9,hear:26,burst:[3,6],pause:[0.2,0.5]},
- {n:'Expert',d:'Archi facile',react:[0.1,0.22],acc:1.5,turn:12,spd:4.3,strafe:1.15,view:70,fov:2.2,hear:38,burst:[4,7],pause:[0.15,0.35]}];
+ {n:'Expert',d:"Que si t'as des grosses boules",react:[0.1,0.22],acc:1.5,turn:12,spd:4.3,strafe:1.15,view:70,fov:2.2,hear:38,burst:[4,7],pause:[0.15,0.35]}];
 let BOTLV=1;try{const v=parseInt(localStorage.getItem('ogreBotLv'),10);if(v>=0&&v<=3)BOTLV=v}catch(e){}
 function botLv(){const v=(typeof NET!=='undefined'&&NET.cfg&&NET.cfg.bl!=null)?NET.cfg.bl:BOTLV;return BLV[Math.max(0,Math.min(3,v|0))]}
 function noiseAt(x,z,team,loud,src){const l=botLv();if(!l.hear||(NET.on&&!NET.host))return;const r=l.hear*loud;

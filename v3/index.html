@@ -413,7 +413,7 @@ const MAPS={
     roof:[0x465060,0x3a4452,0x56606e,0x484850,0x5e4c46,0x38485a],shut:[0x2a6a7a,0x8a3a3a,0x3a6a4a,0x3a4a7a,0x7a6a3a,0x2a5a6a],wall:0x6a7080},
   desert:{id:'desert',name:'Désert',desc:'soleil · oasis · bazar',desert:true,flat:true,seed:20270101,
     lay:{xb:[24,20,26,22,22],xs:[5,8,6,7],zb:[22,26,18,26,20],zs:[7,5,9,7]},plaza:{'2,1':'center','0,3':'market','3,0':'stage','4,3':'garden'},
-    sky:['#2677c9','#86c3ea','#f3deb0'],fog:[0xe9d6ab,55,150],hemi:[0xfff1d2,0xc9a06c,1.0],sun:[0xfff0c4,1.15],gcol:[1.0,0.88,0.64],far:0xd9bb7c,
+    sky:['#2677c9','#86c3ea','#f3deb0'],fog:[0xe9d6ab,55,150],hemi:[0xfff1d2,0xc9a06c,1.0],sun:[0xfff0c4,1.15],gcol:[0.98,0.96,0.92],far:0xd9bb7c,
     wcol:{stone:[0xd8c298,0xcdb68a,0xe0cca2],plaster:[0xe6cc9a,0xdcbd88,0xeed9ae,0xd6aa72,0xe2c496,0xcf9f6a],wood:[0x9a7048,0x8a6040,0xa88050],timber:[0xf0dfb8,0xe8d4a8,0xf2e6c6]},
     roof:[0xc4673a,0xb85a30,0xd0a060,0xa86a40,0xc97a45,0xb36a3a],shut:[0x2a8a9a,0x3a6aa0,0xb04a2a,0x2a8a6a,0x3a5a9a,0x8a3a2a],wall:0xd4b88a},
   noel:{id:'noel',name:'Village de Noël',desc:'neige · guirlandes · sapins',noel:true,seed:20261224,sky:['#1d2a5a','#5a5f9a','#e9b8a8'],lay:{xb:[18,26,22,28,20],xs:[7,5,8,6],zb:[24,20,28,16,24],zs:[5,9,6,8]},plaza:{'3,2':'center','1,4':'stage','4,0':'market','1,1':'garden'},stars:true,fog:[0xb9c4e0,36,110],hemi:[0xc4d4ff,0xb8c4dc,1.05],sun:[0xffd9b0,0.8],gcol:[1.02,1.04,1.1],far:0xe4ecf6,
@@ -485,6 +485,10 @@ T.snow=ctex(256,256,(g,w,h)=>{g.fillStyle='#eef2f8';g.fillRect(0,0,w,h);
   for(let i=0;i<70;i++){const x=Math.random()*w,y=Math.random()*h,r=10+Math.random()*26;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(190,205,230,0.35)');gr.addColorStop(1,'rgba(190,205,230,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)}
   for(let i=0;i<260;i++){g.fillStyle=`rgba(255,255,255,${0.5+Math.random()*0.5})`;g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*1.5,1+Math.random()*1.5)}
   speckle(g,w,h,300,150,215,0.08)});
+T.sand=ctex(256,256,(g,w,h)=>{g.fillStyle='#e2c98f';g.fillRect(0,0,w,h);
+  for(let i=0;i<60;i++){const x=Math.random()*w,y=Math.random()*h,r=14+Math.random()*34,l=Math.random()<0.5;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,l?'rgba(246,224,164,0.45)':'rgba(190,150,90,0.3)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)}
+  g.strokeStyle='rgba(170,130,80,0.18)';g.lineWidth=1.5;for(let k=0;k<9;k++){const y0=Math.random()*h;g.beginPath();g.moveTo(0,y0);for(let x=0;x<=w;x+=16)g.lineTo(x,y0+Math.sin(x/w*6.28*2+k)*4);g.stroke()}
+  for(let i=0;i<900;i++){const v=150+Math.random()*100|0;g.fillStyle=`rgba(${v},${v-25},${v-80},0.35)`;g.fillRect(Math.random()*w,Math.random()*h,1,1)}});
 T.roof=ctex(256,256,(g,w,h)=>{g.fillStyle='#5f5f5f';g.fillRect(0,0,w,h);const rows=8,rh=h/rows,tw=32;
   for(let j=0;j<rows;j++){const off=(j%2)*tw/2;for(let i=-1;i<9;i++){const x=i*tw+off,l=180+Math.random()*60|0;g.fillStyle=`rgb(${l},${l},${l})`;g.beginPath();g.moveTo(x+1,j*rh);g.lineTo(x+tw-1,j*rh);g.lineTo(x+tw-1,j*rh+rh*.65);g.quadraticCurveTo(x+tw/2,j*rh+rh*1.3,x+1,j*rh+rh*.65);g.closePath();g.fill();
     g.fillStyle='rgba(0,0,0,.18)';g.fillRect(x+1,j*rh,tw-2,3)}}
@@ -573,11 +577,12 @@ const MAT={
   roof:new THREE.MeshLambertMaterial({map:T.roof,vertexColors:true}),
   plain:new THREE.MeshLambertMaterial({vertexColors:true}),
   snow:new THREE.MeshLambertMaterial({map:T.snow,vertexColors:true}),
+  sand:new THREE.MeshLambertMaterial({map:T.sand,vertexColors:true}),
   glow:new THREE.MeshBasicMaterial({vertexColors:true}),
   atlas:new THREE.MeshLambertMaterial({map:atlasTex,vertexColors:true,alphaTest:0.5})
 };
 if(TH.noel){MAT.roof.map=T.snow;MAT.stone.color.setRGB(1.05,1.05,1.1)}
-const TS={snow:3,cobble:2.5,stone:2.4,plaster:3,wood:2,roof:1.7,plain:1,glow:1,atlas:1};
+const TS={sand:3,snow:3,cobble:2.5,stone:2.4,plaster:3,wood:2,roof:1.7,plain:1,glow:1,atlas:1};
 
 /* ====== fusion de géométrie par matériau et par zone ====== */
 const batches=new Map();
@@ -1141,7 +1146,7 @@ function computeOpen(){
 function buildGround(){
   const st=10,ts=2.5;
   for(let x=-70;x<70;x+=st)for(let z=-70;z<70;z+=st){const j=rnd(-0.05,0.05);if(TH.harbor&&z>=48)continue;const ze=TH.harbor?Math.min(z+st,48):z+st;
-    poly(TH.noel?'snow':'cobble',[[x,0,ze],[x+st,0,ze],[x+st,0,z],[x,0,z]],[[x/ts,ze/ts],[(x+st)/ts,ze/ts],[(x+st)/ts,z/ts],[x/ts,z/ts]],[TH.gcol[0]+j,TH.gcol[1]+j,TH.gcol[2]+j],{noao:true})}
+    poly(TH.noel?'snow':TH.desert?'sand':'cobble',[[x,0,ze],[x+st,0,ze],[x+st,0,z],[x,0,z]],[[x/ts,ze/ts],[(x+st)/ts,ze/ts],[(x+st)/ts,z/ts],[x/ts,z/ts]],[TH.gcol[0]+j,TH.gcol[1]+j,TH.gcol[2]+j],{noao:true})}
   {const fy=TH.harbor?-0.45:-0.05;poly('plain',[[-300,fy,300],[300,fy,300],[300,fy,-300],[-300,fy,-300]],[[0,0],[1,0],[1,1],[0,1]],TH.far,{noao:true})}
 }
 function buildPerimeter(){

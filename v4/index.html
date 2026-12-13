@@ -340,6 +340,8 @@ body.ads #cross{display:none}
     </div>
     <div class="pane" id="pFriends" hidden><h2>JOUER AVEC DES AMIS</h2>
       <div class="row"><span>Code du salon</span><span><input type="text" id="roomCode" maxlength="10" placeholder="ex : ogre42" autocomplete="off"> <button class="tm" id="rndCode" title="Code au hasard">🎲</button></span></div>
+      <h3>Carte</h3><div class="seg" id="mapSeg2"></div>
+      <p class="sm">Si tu crées le salon, c'est ta carte qui sera jouée. Si tu le rejoins, c'est celle du créateur.</p>
       <div id="teamRow"><button class="tm sel" id="teamG">🟢 Ogres verts</button><button class="tm" id="teamR">🔴 Ogres rouges</button></div>
       <button class="pb alt" id="connBtn">CRÉER / REJOINDRE LE SALON</button> <button class="pb alt" id="inviteBtn">🔗 INVITER</button>
       <p class="sm" id="netStatus"></p>
@@ -2306,7 +2308,7 @@ $('playBtn').addEventListener('click',()=>{
   enterGame()});
 $('resume').addEventListener('click',()=>{setPause(false);lockPointer()});
 $('restart').addEventListener('click',()=>{newMatch();lockPointer()});
-function switchMap(id,room){try{localStorage.setItem('ogreMap',id);const u=new URL(location.href);u.searchParams.delete('map');if(room)u.searchParams.set('room',room);u.hash='';if(u.href===location.href)location.reload();else location.href=u.href}catch(e){try{location.reload()}catch(e2){}}}
+function switchMap(id,room,pane){try{localStorage.setItem('ogreMap',id);const u=new URL(location.href);u.searchParams.delete('map');u.searchParams.delete('pane');if(room)u.searchParams.set('room',room);if(pane)u.searchParams.set('pane',pane);u.hash='';if(u.href===location.href)location.reload();else location.href=u.href}catch(e){try{location.reload()}catch(e2){}}}
 function goMenu(){try{NET.io&&NET.io.close()}catch(e){}try{const u=new URL(location.href);u.searchParams.delete('room');u.hash='';if(u.href===location.href)location.reload();else location.href=u.href}catch(e){try{location.reload()}catch(e2){}}}
 $('quitBtn').addEventListener('click',goMenu);$('toMenu').addEventListener('click',goMenu);
 $('again').addEventListener('click',()=>{if(!NET.on||NET.host){newMatch();lockPointer()}else{$('again').disabled=true;$('again').textContent='EN ATTENTE DE L\'HÔTE…'}});
@@ -2671,7 +2673,7 @@ function menuLoop(now){
 /* ---- pseudo & invitation ---- */
 try{const n=localStorage.getItem('ogreNick');if(n&&!$('nick').value)$('nick').value=n}catch(e){}
 const qp=new URLSearchParams(location.search);
-if(qp.get('room')){$('roomCode').value=qp.get('room').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,10);setTimeout(()=>show('friends'),0)}
+if(qp.get('room')){$('roomCode').value=qp.get('room').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,10);setTimeout(()=>show('friends'),0)}else if(qp.get('pane')==='friends'){setTimeout(()=>show('friends'),0)}
 $('inviteBtn').addEventListener('click',()=>{
   const code=($('roomCode').value||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');if(!code){$('netStatus').textContent='Choisis d\'abord un code de salon.';return}
   const u=new URL(location.href);u.search='?room='+code;u.hash='';
@@ -2686,6 +2688,8 @@ setTimeout(menuInit,60);
 (function(){const seg=$('mapSeg');if(!seg)return;for(const id in MAPS){const b=document.createElement('button');b.innerHTML=MAPS[id].name+'<small>'+(MAPS[id].desc||'')+'</small>';if(id===MAPID)b.className='on';b.onclick=()=>{if(id!==MAPID)switchMap(id)};seg.appendChild(b)}})();
 
 (function(){for(const id of['botSeg','botSeg2']){const seg=$(id);if(!seg)continue;BLV.forEach((l,i)=>{const b=document.createElement('button');b.innerHTML=l.n+'<small>'+l.d+'</small>';if(id==='botSeg'&&i===BOTLV)b.className='on';b.onclick=()=>setBotLv(i);seg.appendChild(b)})}})();
+
+(function(){const seg=$('mapSeg2');if(!seg)return;for(const id in MAPS){const b=document.createElement('button');b.innerHTML=MAPS[id].name+'<small>'+(MAPS[id].desc||'')+'</small>';if(id===MAPID)b.className='on';b.onclick=()=>{if(id===MAPID)return;const code=($('roomCode').value||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,10);switchMap(id,code||'',code?'':'friends')};seg.appendChild(b)}})();
 </script>
 </body>
 </html>
